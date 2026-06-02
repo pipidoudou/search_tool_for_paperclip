@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+if [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
+  PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
+fi
+
+usage() {
+  cat >&2 <<'EOF'
+Usage:
+  search-tool chrome <search|detail|reviews> ...
+  search-tool app-store <search|lookup|reviews|chart|keyword-scan|keyword-expand> ...
+  search-tool google-play <search|suggest|app|similar|list|reviews> ...
+  search-tool marketplace <wordpress-search|wordpress-plugin|wordpress-reviews|vscode-search|vscode-extension|shopify-search|shopify-app|figma-search> ...
+  search-tool research <b2b-reviews|g2|capterra|trustpilot|trustradius|revenue-cases|starterstory|indiehackers|creator-products|communities|newsletters> ...
+  search-tool dev-ai <npm-search|npm-package|pypi-package|huggingface-models|huggingface-spaces|openrouter-models|replicate-search> ...
+  search-tool product-hunt <latest|topics|topic-posts|post|comments> ...
+  search-tool sonar <keyword-search|keyword-suggestions|app-search|app-lookup|app-reviews|keyword-scan> ...
+  search-tool trends <interest|related> ...
+  search-tool rss <feed_url> [limit]
+EOF
+}
+
+if [[ $# -lt 2 ]]; then
+  usage
+  exit 2
+fi
+
+channel="$1"
+shift
+
+case "$channel" in
+  chrome)
+    exec node "$ROOT_DIR/tools/chrome-web-store-search.mjs" "$@"
+    ;;
+  app-store)
+    exec "$PYTHON_BIN" "$ROOT_DIR/tools/app-store-reviews.py" "$@"
+    ;;
+  google-play)
+    exec node "$ROOT_DIR/tools/google-play/google-play-search.mjs" "$@"
+    ;;
+  marketplace)
+    exec node "$ROOT_DIR/tools/marketplace-search.mjs" "$@"
+    ;;
+  research)
+    exec node "$ROOT_DIR/tools/research-routes.mjs" "$@"
+    ;;
+  dev-ai)
+    exec node "$ROOT_DIR/tools/dev-ai-market-search.mjs" "$@"
+    ;;
+  product-hunt)
+    exec node "$ROOT_DIR/tools/product-hunt.mjs" "$@"
+    ;;
+  sonar)
+    exec node "$ROOT_DIR/tools/sonar-aso.mjs" "$@"
+    ;;
+  trends)
+    exec "$PYTHON_BIN" "$ROOT_DIR/tools/google-trends.py" "$@"
+    ;;
+  rss)
+    exec "$PYTHON_BIN" "$ROOT_DIR/tools/rss-read.py" "$@"
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac

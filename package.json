@@ -1,0 +1,29 @@
+{
+  "name": "search-tool-for-paperclip",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Source-specific search helpers and Paperclip instructions for opportunity research.",
+  "license": "MIT",
+  "bin": {
+    "pc-app-store": "./tools/app-store-reviews.py",
+    "pc-chrome-web-store": "./tools/chrome-web-store-search.mjs",
+    "pc-dev-ai-market": "./tools/dev-ai-market-search.mjs",
+    "pc-google-trends": "./tools/google-trends.py",
+    "pc-marketplace": "./tools/marketplace-search.mjs",
+    "pc-product-hunt": "./tools/product-hunt.mjs",
+    "pc-research-routes": "./tools/research-routes.mjs",
+    "pc-rss": "./tools/rss-read.py",
+    "pc-sonar-aso": "./tools/sonar-aso.mjs"
+  },
+  "scripts": {
+    "check": "node --check tools/chrome-web-store-search.mjs && node --check tools/dev-ai-market-search.mjs && node --check tools/marketplace-search.mjs && node --check tools/product-hunt.mjs && node --check tools/research-routes.mjs && node --check tools/sonar-aso.mjs",
+    "install:deps": "npm --prefix tools/google-play install && python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+    "smoke": "bash scripts/smoke-test.sh",
+    "install:paperclip": "bash scripts/install-to-paperclip.sh"
+  },
+  "engines": {
+    "node": ">=20",
+    "python": ">=3.10"
+  }
+}

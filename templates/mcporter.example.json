@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "exa": {
+      "baseUrl": "https://mcp.exa.ai/mcp"
+    },
+    "weibo": {
+      "command": "/absolute/path/to/mcp-server-weibo"
+    },
+    "douyin": {
+      "command": "/absolute/path/to/douyin-mcp-server",
+      "env": {
+        "DASHSCOPE_API_KEY": "set-real-key-outside-git"
+      }
+    },
+    "linkedin": {
+      "command": "/absolute/path/to/linkedin-mcp-server",
+      "args": ["--transport", "stdio"]
+    }
+  }
+}
