@@ -36,10 +36,18 @@ This project is not a universal search engine. It is a set of source-specific se
 | G2 / Capterra / Trustpilot / TrustRadius | `search-tool research ...` | B2B SaaS complaints, alternatives, pricing objections, buyer language | Exa constrained routes, not first-party structured APIs |
 | Starter Story / Indie Hackers | `search-tool research ...` | Founder revenue cases and monetization examples | Usually founder-claimed, not audited revenue |
 | Product Hunt | `search-tool product-hunt` | Launch feedback, topics, comments, early product reactions | Requires `PRODUCT_HUNT_TOKEN`; no general post full-text API |
-| GitHub | `gh` / guide | Open-source reuse, issue pain, maintenance gaps | Requires GitHub CLI; existence is not demand |
+| Hacker News | `search-tool community hn-*` | Developer pain, Ask HN / Show HN feedback, early technical reactions | Algolia public index only; deep comment reading needs item follow-up |
+| Reddit | `search-tool community reddit-*` | User language, repeated complaints, alternatives | Requires `rdt` CLI; login/rate limits depend on local setup |
+| Twitter / X | `search-tool community twitter-*` | Build-in-public, founder/operator discussion, current trends | Requires `twitter` CLI and session state |
+| Xiaohongshu | `search-tool community xhs-*` | Chinese consumer/creator pain, comments, content language | Requires `xhs` CLI and session; read-only unless explicitly approved |
+| GitHub | `search-tool github ...` | Open-source reuse, issue pain, maintenance gaps | Requires GitHub CLI; existence is not demand |
 | NPM / PyPI | `search-tool dev-ai ...` | Developer ecosystem signals and package maintenance | Downloads/popularity do not prove payment intent |
 | Hugging Face / Replicate / OpenRouter | `search-tool dev-ai ...` | AI workflow discovery, model usage signals, API cost structure | Model popularity is not application-level demand |
 | RSS / Google Trends | `search-tool rss`, `search-tool trends` | Monitoring and trend/timing signals | Not demand validation by itself |
+| YouTube | `search-tool video youtube-*` | Video trends, tutorials, subtitles, content-market signals | Requires `yt-dlp`; YouTube may challenge or fail transiently |
+| Bilibili | `search-tool video bilibili-*` | Chinese video trends, creator content, tutorial demand | Requires `bili` CLI and session state |
+| WeChat Official Accounts | `search-tool wechat ...` | Chinese long-form articles, industry views, distribution signals | Sogou is unattended fallback; latest originals need WeRead/browser authorization |
+| Weibo / Douyin / LinkedIn | `search-tool mcp ...` | Weibo trends/content, Douyin link parsing, LinkedIn hiring/company budget signals | Requires `mcporter`, MCP servers, login/API keys |
 | Exa MCP constrained routes | `search-tool research` fallback | Source-constrained discovery for reviews, revenue, Shopify/Figma | May hit rate limits; output is capped |
 
 ## Install

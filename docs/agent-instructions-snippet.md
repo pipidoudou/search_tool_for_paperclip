@@ -17,6 +17,11 @@ Before searching, classify the intent:
 - AI workflow/model market: `search-tool dev-ai huggingface-models`, `huggingface-spaces`, `replicate-search`, `openrouter-models`
 - trends/monitoring: `search-tool trends`, `search-tool rss`
 - Product Hunt launch feedback: `search-tool product-hunt`
+- open-source reuse / issues: `search-tool github repos`, `code`, `issues`, `repo`
+- developer/community feedback: `search-tool community hn-search`, `hn-ask`, `hn-show`, `reddit-search`, `twitter-search`
+- Chinese social/content signal: `search-tool community xhs-search`, `xhs-read`, `xhs-comments`, `search-tool wechat sogou`, `wechat weread-url`
+- video/content signal: `search-tool video youtube-search`, `youtube-info`, `bilibili-search`, `bilibili-hot`
+- MCP platform routes: `search-tool mcp weibo-trends`, `weibo-search`, `douyin-parse`, `linkedin-jobs`
 
 Output must include source links, source type, what the source proves, what it does not prove, and a recommended next action.
 

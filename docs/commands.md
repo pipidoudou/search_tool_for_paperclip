@@ -69,3 +69,51 @@ SEARCH_TOOL="$PAPERCLIP_COMPANY_ROOT/tools/search-tool"
 "$SEARCH_TOOL" trends interest "ai agent" --timeframe "today 12-m" --geo US
 "$SEARCH_TOOL" rss "https://hnrss.org/newest?q=ai+agent" 10
 ```
+
+## GitHub / Developer Community
+
+```bash
+"$SEARCH_TOOL" github repos "ai agent" 10
+"$SEARCH_TOOL" github code "createAgent language:typescript" 10
+"$SEARCH_TOOL" github issues "repo:owner/repo bug report" 10
+"$SEARCH_TOOL" github repo owner/repo
+"$SEARCH_TOOL" community hn-search "ai agent" 10
+"$SEARCH_TOOL" community hn-ask "developer tools" 10
+"$SEARCH_TOOL" community hn-show "browser extension" 10
+"$SEARCH_TOOL" community hn-item 12345678
+"$SEARCH_TOOL" community reddit-search "invoice generator pain" 10
+"$SEARCH_TOOL" community reddit-read POST_ID
+"$SEARCH_TOOL" community twitter-search "build in public AI tool" 10
+```
+
+## Chinese Social / Articles
+
+```bash
+"$SEARCH_TOOL" community xhs-search "AI 工具" 10
+"$SEARCH_TOOL" community xhs-read NOTE_ID_OR_URL
+"$SEARCH_TOOL" community xhs-comments NOTE_ID_OR_URL 10
+"$SEARCH_TOOL" community xhs-hot
+"$SEARCH_TOOL" wechat sogou "Paperclip AI" 10
+"$SEARCH_TOOL" wechat weread-url "Paperclip AI"
+```
+
+## Video
+
+```bash
+"$SEARCH_TOOL" video youtube-search "AI agent workflow" 5
+"$SEARCH_TOOL" video youtube-info YOUTUBE_URL
+"$SEARCH_TOOL" video youtube-subtitles YOUTUBE_URL
+"$SEARCH_TOOL" video bilibili-search "AI Agent" 10
+"$SEARCH_TOOL" video bilibili-hot
+"$SEARCH_TOOL" video bilibili-video BV_ID_OR_URL
+```
+
+## MCP Platform Routes
+
+```bash
+"$SEARCH_TOOL" mcp weibo-trends 10
+"$SEARCH_TOOL" mcp weibo-search "AI Agent" 10
+"$SEARCH_TOOL" mcp douyin-parse "DOUYIN_SHARE_LINK"
+"$SEARCH_TOOL" mcp linkedin-jobs "AI automation manager" 10
+"$SEARCH_TOOL" mcp linkedin-company "OpenAI"
+```

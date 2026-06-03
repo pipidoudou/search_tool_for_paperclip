@@ -40,9 +40,11 @@ OPC 公司的核心约束不是“能不能写代码”，而是能否持续找�
 | Starter Story | `search-tool research starterstory` | 寻找“真的赚到钱”的 founder case、MRR/ARR 线索 | 多数是 founder-claimed，不等于 audited revenue |
 | Indie Hackers | `search-tool research indiehackers` | 寻找 indie founder、micro-SaaS、side project 商业化经验 | 多为创始人自述，需要标注 evidence class |
 | Product Hunt | `search-tool product-hunt` | 查看 launch、topic、post details、comments，判断早期产品反馈 | 需要 `PRODUCT_HUNT_TOKEN`；API 不支持通用 post 全文搜索 |
-| Hacker News | 通过公司 MCP/外部 route 配置 | 发现 developer pain、Ask HN / Show HN 反馈、早期技术产品反应 | 本项目提供指南，不内置 HN wrapper |
-| Reddit | 通过公司 MCP/外部 route 配置 | 发现用户原话、重复抱怨、替代方案讨论 | 本项目提供指南，不内置 Reddit wrapper |
-| GitHub | `gh` / 公司指南 | 判断开源复用、维护缺口、issues pain、技术方案 | 需要本机配置 GitHub CLI；GitHub 存在不等于商业需求 |
+| Hacker News | `search-tool community hn-*` | 发现 developer pain、Ask HN / Show HN 反馈、早期技术产品反应 | Algolia API 只提供公开索引，评论深读需按 item 跟进 |
+| Reddit | `search-tool community reddit-*` | 发现用户原话、重复抱怨、替代方案讨论 | 依赖 `rdt` CLI；登录/限流状态由本机环境决定 |
+| Twitter / X | `search-tool community twitter-*` | 发现 build in public、founder/operator 讨论、当前趋势反馈 | 依赖 `twitter` CLI 和登录/session 状态 |
+| 小红书 | `search-tool community xhs-*` | 发现中文消费/创作者工具痛点、评论语言、内容趋势 | 依赖 `xhs` CLI 和登录/session；只读使用，写操作需明确授权 |
+| GitHub | `search-tool github ...` | 判断开源复用、维护缺口、issues pain、技术方案 | 需要本机配置 GitHub CLI；GitHub 存在不等于商业需求 |
 | NPM | `search-tool dev-ai npm-*` | 发现 JS/TS 生态需求、包活跃度、维护情况、repo 线索 | 下载量/包流行度不等于用户愿意付费 |
 | PyPI | `search-tool dev-ai pypi-package` | 查看 Python 包 detail、版本、发布时间、项目链接 | PyPI keyword search 反爬，当前优先已知包 detail |
 | Hugging Face Models | `search-tool dev-ai huggingface-models` | 发现模型趋势、下载量、likes、AI workflow 技术基础 | 模型热度不等于应用层需求 |
@@ -51,6 +53,10 @@ OPC 公司的核心约束不是“能不能写代码”，而是能否持续找�
 | OpenRouter | `search-tool dev-ai openrouter-models` | 查看模型能力、价格、上下文窗口，评估 AI 产品成本结构 | 只说明 API 成本，不证明市场需求 |
 | RSS / Atom | `search-tool rss` | 持续监控 HN、博客、newsletter、产品更新等信息源 | RSS 是监控入口，不是需求验证 |
 | Google Trends | `search-tool trends` | 判断关键词关注度、趋势方向、时机信号 | 趋势只能说明 attention/timing，不能单独证明需求 |
+| YouTube | `search-tool video youtube-*` | 发现视频内容趋势、教程生态、用户评论/字幕线索 | 依赖 `yt-dlp`；YouTube 可能 challenge 或网络波动 |
+| Bilibili / B站 | `search-tool video bilibili-*` | 发现中文视频趋势、UP 主内容、教程/需求表达 | 依赖 `bili` CLI 和登录/session 状态 |
+| 微信公众号 | `search-tool wechat ...` | 发现公众号文章、中文长文、行业观点和传播线索 | Sogou 是无人值守 fallback；最新原文需 WeRead/浏览器人工授权 |
+| 微博 / 抖音 / LinkedIn | `search-tool mcp ...` | 微博热点/内容、抖音链接解析、LinkedIn 招聘/公司预算信号 | 依赖 `mcporter` 和对应 MCP server/login/API key |
 | Exa MCP constrained routes | `search-tool research` / `marketplace` fallback | 做 source-constrained discovery，如 B2B review、revenue case、Shopify/Figma discovery | 可能遇到免费额度 429；raw output 默认截断 |
 
 ## 安装

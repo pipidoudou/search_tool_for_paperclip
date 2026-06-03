@@ -22,6 +22,14 @@ echo "vscode marketplace"
 echo "npm registry"
 "$SEARCH_TOOL" dev-ai npm-search "markdown editor" 1 >/dev/null
 
+echo "hacker news"
+"$SEARCH_TOOL" community hn-search "ai agent" 1 >/dev/null
+
+if command -v gh >/dev/null 2>&1; then
+  echo "github"
+  "$SEARCH_TOOL" github repos "ai agent" 1 >/dev/null || true
+fi
+
 echo "huggingface"
 "$SEARCH_TOOL" dev-ai huggingface-models "background removal" 1 >/dev/null
 
@@ -30,6 +38,14 @@ echo "openrouter"
 
 echo "rss"
 "$SEARCH_TOOL" rss "https://hnrss.org/newest?q=ai+agent" 1 >/dev/null
+
+echo "wechat route"
+"$SEARCH_TOOL" wechat weread-url "Paperclip AI" >/dev/null
+
+if command -v yt-dlp >/dev/null 2>&1; then
+  echo "youtube"
+  timeout 20 "$SEARCH_TOOL" video youtube-search "ai agent" 1 >/dev/null || true
+fi
 
 if [[ -n "${PRODUCT_HUNT_TOKEN:-}" || -f "$ROOT_DIR/.env" || -f "$ROOT_DIR/tools/producthunt.env" ]]; then
   echo "product hunt"
