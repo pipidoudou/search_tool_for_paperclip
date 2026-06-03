@@ -21,34 +21,44 @@ Search matters because it provides:
 
 This project is not a universal search engine. It is a set of source-specific search routes.
 
-## Supported Channels
+## Search Capability Groups
 
-| Channel | Entry | OPC Value | Main Limitation |
+| Capability Group | Best For | OPC Value | Main Channels |
 | --- | --- | --- | --- |
-| Apple App Store | `search-tool app-store` | Mobile app opportunity validation, competitors, ratings, reviews, charts, public ASO proxy | No true Apple Search Ads popularity, revenue, or download estimates |
-| Google Play | `search-tool google-play` | Android app validation, autocomplete, install ranges, ratings, reviews, similar apps, charts | Scraping may be affected by page or regional changes |
-| Sonar ASO | `search-tool sonar` | Paid ASO keyword popularity/difficulty/suggestions/app metadata | Requires `SONAR_API_KEY`; do not infer revenue/downloads unless returned |
-| Chrome Web Store | `search-tool chrome` | Browser extension opportunities, users, ratings, public review snippets | Review snippets are not complete low-star/support coverage |
-| Shopify App Store | `search-tool marketplace shopify-*` | Ecommerce micro-tool opportunities, pricing, ratings, merchant pain | Broad search uses Exa constrained discovery |
-| WordPress Plugin | `search-tool marketplace wordpress-*` | Plugin opportunities, active installs, ratings, updates, support/review snippets | Review extraction is forum-based and incomplete |
-| Figma Community | `search-tool marketplace figma-search` | Design/AI workflow plugin opportunities | Uses Exa constrained discovery |
-| VS Code Marketplace | `search-tool marketplace vscode-*` | Developer-tool extension opportunities, installs, ratings, updates | Popularity does not prove willingness to pay |
-| G2 / Capterra / Trustpilot / TrustRadius | `search-tool research ...` | B2B SaaS complaints, alternatives, pricing objections, buyer language | Exa constrained routes, not first-party structured APIs |
-| Starter Story / Indie Hackers | `search-tool research ...` | Founder revenue cases and monetization examples | Usually founder-claimed, not audited revenue |
-| Product Hunt | `search-tool product-hunt` | Launch feedback, topics, comments, early product reactions | Requires `PRODUCT_HUNT_TOKEN`; no general post full-text API |
-| Hacker News | `search-tool community hn-*` | Developer pain, Ask HN / Show HN feedback, early technical reactions | Algolia public index only; deep comment reading needs item follow-up |
-| Reddit | `search-tool community reddit-*` | User language, repeated complaints, alternatives | Requires `rdt` CLI; login/rate limits depend on local setup |
-| Twitter / X | `search-tool community twitter-*` | Build-in-public, founder/operator discussion, current trends | Requires `twitter` CLI and session state |
-| Xiaohongshu | `search-tool community xhs-*` | Chinese consumer/creator pain, comments, content language | Requires `xhs` CLI and session; read-only unless explicitly approved |
-| GitHub | `search-tool github ...` | Open-source reuse, issue pain, maintenance gaps | Requires GitHub CLI; existence is not demand |
-| NPM / PyPI | `search-tool dev-ai ...` | Developer ecosystem signals and package maintenance | Downloads/popularity do not prove payment intent |
-| Hugging Face / Replicate / OpenRouter | `search-tool dev-ai ...` | AI workflow discovery, model usage signals, API cost structure | Model popularity is not application-level demand |
-| RSS / Google Trends | `search-tool rss`, `search-tool trends` | Monitoring and trend/timing signals | Not demand validation by itself |
-| YouTube | `search-tool video youtube-*` | Video trends, tutorials, subtitles, content-market signals | Requires `yt-dlp`; YouTube may challenge or fail transiently |
-| Bilibili | `search-tool video bilibili-*` | Chinese video trends, creator content, tutorial demand | Requires `bili` CLI and session state |
-| WeChat Official Accounts | `search-tool wechat ...` | Chinese long-form articles, industry views, distribution signals | Sogou is unattended fallback; latest originals need WeRead/browser authorization |
-| Weibo / Douyin / LinkedIn | `search-tool mcp ...` | Weibo trends/content, Douyin link parsing, LinkedIn hiring/company budget signals | Requires `mcporter`, MCP servers, login/API keys |
-| Exa MCP constrained routes | `search-tool research` fallback | Source-constrained discovery for reviews, revenue, Shopify/Figma | May hit rate limits; output is capped |
+| Mobile App / ASO | App ideas, keyword demand, competitors, charts, ratings, reviews, subscription/IAP clues | Finds small mobile bets and screens keyword space, competition, and monetization gravity | Apple App Store, Google Play, Sonar ASO |
+| Browser Extensions / Lightweight Tools | Chrome extensions, users, ratings, public review snippets, positioning, privacy/permission complaints | Extension products fit near-zero OPC well: narrow scope, fast shipping, clear distribution, review-driven wedges | Chrome Web Store |
+| Vertical Marketplaces | Shopify apps, WordPress plugins, Figma plugins, VS Code extensions, installs, ratings, pricing, update recency | High-density markets for small commercial tools; shows whether users install, pay, complain, and whether incumbents are maintained | Shopify App Store, WordPress Plugin, Figma Community, VS Code Marketplace |
+| B2B SaaS Reviews / Alternatives | Negative reviews, pricing complaints, pros/cons, alternatives, buyer language, ROI clues | Keeps OPC decisions grounded in buyer language rather than vendor marketing pages | G2, Capterra, Trustpilot, TrustRadius, Exa constrained routes |
+| Revenue Cases / Commercial Proof | MRR/ARR, indie founder cases, micro-SaaS, pricing paths | Checks whether similar small products have actually made money, while separating founder-claimed from verified revenue | Starter Story, Indie Hackers, Product Hunt, Exa constrained routes |
+| Open Source Reuse / Developer Ecosystem | Open-source projects, code examples, issue pain, NPM/PyPI packages, maintenance gaps | Reduces rebuilding, identifies reusable capabilities, and surfaces developer-tool opportunities | GitHub, NPM, PyPI, VS Code Marketplace, Hacker News |
+| AI Workflow / Model And API Market | Model trends, Spaces/demos, API pricing, context windows, run counts, reusable AI capabilities | Helps evaluate AI product building blocks and cost structure, but does not prove application demand by itself | Hugging Face Models/Spaces, Replicate, OpenRouter |
+| User Pain / Community Feedback | User language, repeated complaints, Ask/Show discussions, alternatives, objections | Validates whether a problem is real and captures natural wording, counter-signals, and objections | Hacker News, Reddit, Twitter/X, GitHub Issues |
+| Chinese Social / Content Channels | Xiaohongshu notes/comments, Weibo trends, WeChat articles, Chinese long-form content, consumer/creator scenes | Finds local market language, content angles, and China-specific demand patterns | Xiaohongshu, Weibo, WeChat Official Accounts, Bilibili, Douyin |
+| Video / Tutorials / Content Trends | YouTube/Bilibili videos, tutorial ecosystems, subtitles, creator content, video search trends | Useful for judging learning demand, workflow demand, and acquisition/content angles | YouTube, Bilibili |
+| Hiring / Company Budget Signals | Jobs, company profiles, responsibilities, stacks, repeated hiring patterns | Supports B2B validation by checking whether companies spend headcount on the problem | LinkedIn MCP, Exa constrained job search |
+| Trends / Monitoring | Keyword trends, RSS feeds, HN/newest, newsletters, blogs | Monitors timing and attention, but should not be treated as standalone demand validation | Google Trends, RSS/Atom |
+| General Constrained Discovery | Source-constrained web discovery, pricing pages, review pages, revenue-case fallback | Discovers candidate sources when no first-party API exists, then routes back to official/detail verification | Exa MCP constrained routes |
+
+## Channel Index
+
+| Channel | Entry | Main Use | Key Limitation |
+| --- | --- | --- | --- |
+| Apple App Store | `search-tool app-store` | iOS competitors, ratings, reviews, charts, public ASO proxy | No true revenue/download/ASA popularity |
+| Google Play | `search-tool google-play` | Android autocomplete, install ranges, reviews, similar apps | Scraping depends on page/region |
+| Sonar ASO | `search-tool sonar` | Paid ASO popularity, difficulty, suggestions | Requires `SONAR_API_KEY` |
+| Chrome Web Store | `search-tool chrome` | Extension users, ratings, public review snippets | Not a complete low-star review API |
+| Shopify / WordPress / Figma / VS Code | `search-tool marketplace ...` | Vertical marketplace signals | Shopify/Figma require Exa discovery then verification |
+| G2 / Capterra / Trustpilot / TrustRadius | `search-tool research ...` | B2B reviews, complaints, alternatives, pricing objections | Exa constrained, not first-party structured APIs |
+| Starter Story / Indie Hackers | `search-tool research ...` | Revenue cases, founder stories, MRR clues | Usually founder-claimed |
+| Product Hunt | `search-tool product-hunt` | Launches, topics, post comments | Requires `PRODUCT_HUNT_TOKEN` |
+| GitHub | `search-tool github ...` | Open-source reuse, code, issue pain | Requires `gh`; existence is not demand |
+| NPM / PyPI | `search-tool dev-ai ...` | Package ecosystem and maintenance signals | Downloads do not prove willingness to pay |
+| Hugging Face / Replicate / OpenRouter | `search-tool dev-ai ...` | AI model/API market and cost structure | Model popularity is not application demand |
+| Hacker News / Reddit / Twitter/X | `search-tool community ...` | Community feedback, user language, build in public | Depends on public API or local CLI/session |
+| Xiaohongshu / WeChat / Weibo | `search-tool community xhs-*` / `wechat` / `mcp` | Chinese market pain, articles, trends, content language | Some routes require login or browser authorization |
+| YouTube / Bilibili | `search-tool video ...` | Video trends, tutorials, subtitles, content demand | Requires `yt-dlp` / `bili`; platforms may challenge |
+| LinkedIn | `search-tool mcp linkedin-*` | Hiring and company budget signals | Requires MCP and login/session |
+| RSS / Google Trends | `search-tool rss` / `trends` | Monitoring and timing signals | Does not prove demand alone |
 
 ## Install
 

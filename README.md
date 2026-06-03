@@ -21,43 +21,44 @@ OPC 公司的核心约束不是“能不能写代码”，而是能否持续找�
 
 本项目不是一个“万能搜索引擎”，而是一组 source-specific search routes：先判断搜索意图，再选择最匹配的信息源。
 
-## 支持的搜索渠道
+## 搜索能力分组
 
-| 渠道 | 工具入口 | 对 OPC 的价值 | 主要限制 |
+| 能力组 | 适合搜索什么 | 对 OPC 公司的价值 | 主要渠道 |
 | --- | --- | --- | --- |
-| Apple App Store | `search-tool app-store` | 验证移动 App 小赌注机会，查看竞品、评分、评论、榜单、公开 ASO proxy | 不能提供真实 Apple Search Ads popularity、收入或下载估算 |
-| Google Play | `search-tool google-play` | 验证 Android 应用机会，查看 autocomplete、安装量区间、评分、评论、相似应用、榜单 | Google Play 抓取可能受页面结构和地区影响 |
-| Sonar ASO | `search-tool sonar` | 获取付费 ASO 关键词 popularity、difficulty、suggestions、app metadata，用于移动 App idea 筛选 | 需要 `SONAR_API_KEY`；不要推断未返回的收入/下载数据 |
-| Chrome Web Store | `search-tool chrome` | 发现浏览器插件机会，查看用户数、评分、公开评论片段、插件定位 | reviews 只抓公开 HTML snippets，不保证完整低星评论或 support thread |
-| Shopify App Store | `search-tool marketplace shopify-*` | 发现小型电商工具机会，查看定价、评分、评论、merchant pain | broad search 通过 Exa constrained discovery，需要官方页二次验证 |
-| WordPress Plugin | `search-tool marketplace wordpress-*` | 验证插件型产品机会，查看 active installs、评分、更新、support/review snippets | 评论来自公开 support forum，分页/星级筛选不完整 |
-| Figma Community / Plugin | `search-tool marketplace figma-search` | 发现设计/AI workflow 插件机会，查看 pricing/comment snippets | Figma 搜索 JS-heavy，当前通过 Exa constrained discovery |
-| VS Code Marketplace | `search-tool marketplace vscode-*` | 验证 developer tool / extension 机会，查看安装量、评分、更新时间 | 不能直接证明付费意愿，需要结合 pricing/GitHub/issues |
-| G2 | `search-tool research g2` | 获取 B2B SaaS 差评、替代品、pricing complaint、buyer language | 通过 Exa constrained route，不是一手结构化 API |
-| Capterra | `search-tool research capterra` | 获取中小企业软件评论、pros/cons、替代品线索 | 通过 Exa constrained route，需验证官方 review page |
-| Trustpilot | `search-tool research trustpilot` | 获取 SaaS/消费软件投诉和服务问题 | 容易有情绪化投诉，需要交叉验证 |
-| TrustRadius | `search-tool research trustradius` | 获取 B2B buyer 语言、价格感知、竞品对比、ROI 线索 | 通过 Exa constrained route，不可当完整结构化数据 |
-| Starter Story | `search-tool research starterstory` | 寻找“真的赚到钱”的 founder case、MRR/ARR 线索 | 多数是 founder-claimed，不等于 audited revenue |
-| Indie Hackers | `search-tool research indiehackers` | 寻找 indie founder、micro-SaaS、side project 商业化经验 | 多为创始人自述，需要标注 evidence class |
-| Product Hunt | `search-tool product-hunt` | 查看 launch、topic、post details、comments，判断早期产品反馈 | 需要 `PRODUCT_HUNT_TOKEN`；API 不支持通用 post 全文搜索 |
-| Hacker News | `search-tool community hn-*` | 发现 developer pain、Ask HN / Show HN 反馈、早期技术产品反应 | Algolia API 只提供公开索引，评论深读需按 item 跟进 |
-| Reddit | `search-tool community reddit-*` | 发现用户原话、重复抱怨、替代方案讨论 | 依赖 `rdt` CLI；登录/限流状态由本机环境决定 |
-| Twitter / X | `search-tool community twitter-*` | 发现 build in public、founder/operator 讨论、当前趋势反馈 | 依赖 `twitter` CLI 和登录/session 状态 |
-| 小红书 | `search-tool community xhs-*` | 发现中文消费/创作者工具痛点、评论语言、内容趋势 | 依赖 `xhs` CLI 和登录/session；只读使用，写操作需明确授权 |
-| GitHub | `search-tool github ...` | 判断开源复用、维护缺口、issues pain、技术方案 | 需要本机配置 GitHub CLI；GitHub 存在不等于商业需求 |
-| NPM | `search-tool dev-ai npm-*` | 发现 JS/TS 生态需求、包活跃度、维护情况、repo 线索 | 下载量/包流行度不等于用户愿意付费 |
-| PyPI | `search-tool dev-ai pypi-package` | 查看 Python 包 detail、版本、发布时间、项目链接 | PyPI keyword search 反爬，当前优先已知包 detail |
-| Hugging Face Models | `search-tool dev-ai huggingface-models` | 发现模型趋势、下载量、likes、AI workflow 技术基础 | 模型热度不等于应用层需求 |
-| Hugging Face Spaces | `search-tool dev-ai huggingface-spaces` | 发现 AI demo、workflow、用户尝试方向 | Demo 热度需要结合商业化证据 |
-| Replicate | `search-tool dev-ai replicate-search` | 查看模型/API 使用趋势、run count、可复用 AI 能力 | run count 不是收入或付费需求 |
-| OpenRouter | `search-tool dev-ai openrouter-models` | 查看模型能力、价格、上下文窗口，评估 AI 产品成本结构 | 只说明 API 成本，不证明市场需求 |
-| RSS / Atom | `search-tool rss` | 持续监控 HN、博客、newsletter、产品更新等信息源 | RSS 是监控入口，不是需求验证 |
-| Google Trends | `search-tool trends` | 判断关键词关注度、趋势方向、时机信号 | 趋势只能说明 attention/timing，不能单独证明需求 |
-| YouTube | `search-tool video youtube-*` | 发现视频内容趋势、教程生态、用户评论/字幕线索 | 依赖 `yt-dlp`；YouTube 可能 challenge 或网络波动 |
-| Bilibili / B站 | `search-tool video bilibili-*` | 发现中文视频趋势、UP 主内容、教程/需求表达 | 依赖 `bili` CLI 和登录/session 状态 |
-| 微信公众号 | `search-tool wechat ...` | 发现公众号文章、中文长文、行业观点和传播线索 | Sogou 是无人值守 fallback；最新原文需 WeRead/浏览器人工授权 |
-| 微博 / 抖音 / LinkedIn | `search-tool mcp ...` | 微博热点/内容、抖音链接解析、LinkedIn 招聘/公司预算信号 | 依赖 `mcporter` 和对应 MCP server/login/API key |
-| Exa MCP constrained routes | `search-tool research` / `marketplace` fallback | 做 source-constrained discovery，如 B2B review、revenue case、Shopify/Figma discovery | 可能遇到免费额度 429；raw output 默认截断 |
+| 移动 App / ASO | App idea、关键词热度、竞品、榜单、评分、评论、订阅/IAP 线索 | 适合发现“小赌注”移动产品，快速判断关键词空间、竞争强度和商业化可能 | Apple App Store、Google Play、Sonar ASO |
+| 浏览器插件 / 轻量工具 | Chrome extension、用户数、评分、公开评论片段、插件定位、隐私/权限抱怨 | 插件类产品非常适合近零 OPC：范围小、发布快、分发渠道明确、可通过差评找切口 | Chrome Web Store |
+| 垂直 Marketplace | Shopify app、WordPress plugin、Figma plugin、VS Code extension 的安装量、评分、评论、定价、更新时间 | 高密度商业化小工具市场，能直接看到用户是否安装、是否付费、现有方案是否维护良好 | Shopify App Store、WordPress Plugin、Figma Community、VS Code Marketplace |
+| B2B SaaS 评论 / 替代品 | 差评、pricing complaint、pros/cons、替代品、buyer language、ROI 线索 | 帮助 OPC 避免只看厂商营销页，用真实买家语言判断企业痛点、预算和切入点 | G2、Capterra、Trustpilot、TrustRadius、Exa constrained routes |
+| 收入案例 / 商业化证明 | MRR/ARR、indie founder case、micro-SaaS、付费路径、定价方式 | 用来判断“类似小产品是否真的赚到钱”，但必须区分 founder-claimed 和 verified revenue | Starter Story、Indie Hackers、Product Hunt、Exa constrained routes |
+| 开源复用 / Developer 生态 | 开源项目、代码实现、issues pain、NPM/PyPI 包、维护缺口、开发者插件 | 降低重复造轮子风险，判断是否能直接复用已有能力，或从维护缺口发现 developer tool 机会 | GitHub、NPM、PyPI、VS Code Marketplace、Hacker News |
+| AI Workflow / 模型与 API 市场 | 模型趋势、Space/demo、API 价格、上下文窗口、run count、可复用 AI 能力 | 帮助 OPC 判断 AI 产品的技术底座、成本结构和可组合能力，但不能单独证明应用需求 | Hugging Face Models/Spaces、Replicate、OpenRouter |
+| 用户痛点 / 社区反馈 | 用户原话、重复抱怨、Ask/Show 讨论、替代方案、反对意见 | 用来验证问题是否真实存在，获取自然语言表达和反证，避免只靠主观想象 | Hacker News、Reddit、Twitter/X、GitHub Issues |
+| 中文社交 / 内容渠道 | 小红书笔记和评论、微博热点、微信公众号文章、中文长文、消费/创作者场景 | 帮助发现中文市场的真实表达、内容传播角度和本土化需求 | 小红书、微博、微信公众号、Bilibili、抖音 |
+| 视频 / 教程 / 内容趋势 | YouTube/B站视频、教程生态、字幕、UP 主内容、视频搜索趋势 | 适合判断某类 workflow 是否有学习需求、内容需求和潜在获客话题 | YouTube、Bilibili |
+| 招聘 / 公司预算信号 | 岗位、公司 profile、职责、工具栈、重复招聘模式 | 判断企业是否愿意为某类问题投入人力预算，是 B2B 需求验证的辅助证据 | LinkedIn MCP、Exa constrained job search |
+| 趋势 / 持续监控 | 关键词趋势、RSS feed、HN/newest、newsletter、博客更新 | 用于监控时机和注意力变化，不单独作为需求验证 | Google Trends、RSS/Atom |
+| 通用受限发现 | source-constrained web discovery、pricing page、review page、revenue case fallback | 当没有一手 API 时用于发现候选来源，再回到官方页或 detail 工具验证 | Exa MCP constrained routes |
+
+## 渠道索引
+
+| 渠道 | 工具入口 | 主要用途 | 关键限制 |
+| --- | --- | --- | --- |
+| Apple App Store | `search-tool app-store` | iOS App 竞品、评分、评论、榜单、公开 ASO proxy | 无真实收入/下载/ASA popularity |
+| Google Play | `search-tool google-play` | Android App autocomplete、安装量区间、评论、相似应用 | 抓取受页面/地区影响 |
+| Sonar ASO | `search-tool sonar` | 付费 ASO popularity、difficulty、suggestions | 需要 `SONAR_API_KEY` |
+| Chrome Web Store | `search-tool chrome` | 浏览器插件用户数、评分、公开评论片段 | 非完整低星评论 API |
+| Shopify / WordPress / Figma / VS Code | `search-tool marketplace ...` | 垂直小工具市场信号 | Shopify/Figma 需要 Exa 发现后验证 |
+| G2 / Capterra / Trustpilot / TrustRadius | `search-tool research ...` | B2B review、差评、替代品、pricing complaint | Exa constrained，不是一手结构化 API |
+| Starter Story / Indie Hackers | `search-tool research ...` | 收入案例、founder story、MRR 线索 | 多数是 founder-claimed |
+| Product Hunt | `search-tool product-hunt` | launch、topic、post comments | 需要 `PRODUCT_HUNT_TOKEN` |
+| GitHub | `search-tool github ...` | 开源复用、代码、issues pain | 需要 `gh`；存在不等于需求 |
+| NPM / PyPI | `search-tool dev-ai ...` | 包生态、维护情况、开发者需求线索 | 下载量不等于付费意愿 |
+| Hugging Face / Replicate / OpenRouter | `search-tool dev-ai ...` | AI 模型/API 市场和成本结构 | 模型热度不等于应用需求 |
+| Hacker News / Reddit / Twitter/X | `search-tool community ...` | 社区反馈、用户原话、build in public | 依赖公开 API 或本机 CLI/session |
+| 小红书 / 微信公众号 / 微博 | `search-tool community xhs-*` / `wechat` / `mcp` | 中文市场痛点、文章、热点、内容语言 | 部分需要登录或浏览器授权 |
+| YouTube / Bilibili | `search-tool video ...` | 视频趋势、教程、字幕、内容需求 | 依赖 `yt-dlp` / `bili`，平台可能 challenge |
+| LinkedIn | `search-tool mcp linkedin-*` | 招聘和公司预算信号 | 依赖 MCP 和登录/session |
+| RSS / Google Trends | `search-tool rss` / `trends` | 持续监控、时机信号 | 不能单独证明需求 |
 
 ## 安装
 
